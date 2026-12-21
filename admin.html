@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Mahir Menü · Yönetim</title>
+<link rel="icon" href="{{CDN}}img/icon.png" type="image/png">
+<style>
+@font-face{font-family:"Inst";font-weight:400;font-display:swap;src:url({{CDN}}fonts/instrument-sans-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20BA}
+@font-face{font-family:"Inst";font-weight:400;font-display:swap;src:url({{CDN}}fonts/instrument-sans-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+@font-face{font-family:"Inst";font-weight:600;font-display:swap;src:url({{CDN}}fonts/instrument-sans-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+20BA}
+@font-face{font-family:"Inst";font-weight:600;font-display:swap;src:url({{CDN}}fonts/instrument-sans-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-02FF}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url({{CDN}}fonts/cinzel-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF}
+@font-face{font-family:"Cinzel";font-weight:700;font-display:swap;src:url({{CDN}}fonts/cinzel-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02FF}
+:root{--bg:#110c08;--sf:#1a130e;--sf2:#231a12;--sf3:#2d2117;--gold:#d2ab62;--gold2:#ecd7a6;--ink:#f5eee2;--mute:#bcad94;--soft:#8f8068;--line:rgba(210,171,98,.18);--red:#e0715f;--ok:#8fc28a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Inst",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{width:min(100% - 28px,860px);margin:0 auto}
+.brand{font-family:"Cinzel",serif;font-weight:700;letter-spacing:.06em;color:var(--gold2)}
+input,textarea{width:100%;min-height:46px;border:1px solid var(--line);border-radius:12px;background:var(--sf);padding:10px 12px;font-size:16px;-webkit-appearance:none;appearance:none}
+input:focus,textarea:focus{outline:none;border-color:var(--gold);background:var(--sf2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--gold);background:none;color:var(--gold2);font-weight:600;white-space:nowrap;transition:transform .12s,background-color .2s}
+.btn:active{transform:scale(.96)}
+.btn.pri{background:var(--gold);color:#1a120a}
+.btn.pri:disabled{opacity:.45}
+.btn.sm{min-height:38px;padding:0 13px;font-size:14px}
+.btn.ghost{border-color:transparent;color:var(--mute)}
+.btn.danger{border-color:var(--red);color:var(--red)}
+/* auth */
+.auth{min-height:100svh;display:grid;place-items:center;padding:24px}
+.card{width:min(100%,400px);background:var(--sf);border-radius:22px;padding:28px 22px;display:grid;gap:14px}
+.card .brand{font-size:2rem;text-align:center;line-height:1}
+.card h1{margin:0;text-align:center;font-size:1.05rem;font-weight:600;color:var(--mute)}
+.card p{margin:0;font-size:14px;color:var(--mute)}
+.err{color:var(--red);font-size:14px;min-height:1.2em;margin:0}
+/* app */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.topin{display:flex;align-items:center;gap:10px;min-height:62px}
+.topin .brand{font-size:1.25rem;margin-right:auto}
+.topin a{color:var(--mute);text-decoration:none;font-size:14px;padding:8px}
+.save{display:flex;align-items:center;gap:12px;padding:10px 0 12px}
+.save span{flex:1;font-size:14px;color:var(--mute)}
+.save span.dirty{color:var(--gold2)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
+.tools input{flex:1;min-width:200px}
+.note{font-size:13.5px;color:var(--soft);margin:6px 0 0}
+section.cat{margin-top:30px}
+.cat h2{margin:0 0 10px;font-size:1.35rem;color:var(--gold2)}
+.cat h2 small{font-size:14px;font-weight:400;color:var(--mute);margin-left:8px}
+.it{display:grid;grid-template-columns:76px 1fr;gap:12px;padding:12px;border-radius:16px;background:var(--sf);margin-bottom:10px}
+.th{width:76px;height:76px;border-radius:12px;background:var(--sf2);overflow:hidden;border:0;padding:0;position:relative;display:grid;place-items:center;color:var(--soft);font-size:12px;text-align:center;line-height:1.2}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.fields{display:grid;gap:8px;min-width:0}
+.r1{display:grid;grid-template-columns:1fr 104px;gap:8px}
+.price{position:relative}
+.price input{padding-right:30px;text-align:right;font-weight:600;color:var(--gold2)}
+.price b{position:absolute;right:12px;top:50%;translate:0 -50%;color:var(--mute);font-weight:600;pointer-events:none}
+.r2{display:grid;grid-template-columns:110px 1fr;gap:8px}
+.r2 input{min-height:40px;font-size:14px;padding:8px 10px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.acts .btn{min-height:36px;padding:0 11px;font-size:13.5px}
+.mv{display:flex;gap:2px;margin-left:auto}.mv .btn{padding:0 10px}
+.star[aria-pressed=true]{background:var(--gold);color:#1a120a}
+.add{margin-top:4px}
+/* dialog */
+.dlg{position:fixed;inset:0;z-index:50;display:grid;place-items:end center;background:rgba(6,4,2,.75)}
+@media(min-width:700px){.dlg{place-items:center}}
+.panel{width:min(100%,520px);max-height:96svh;overflow:auto;background:var(--sf);border-radius:22px 22px 0 0;padding:20px 18px calc(18px + env(safe-area-inset-bottom));display:grid;gap:12px}
+@media(min-width:700px){.panel{border-radius:22px}}
+.panel h3{margin:0;font-size:1.2rem}
+.panel h3 small{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-top:3px}
+.prev{aspect-ratio:1;border-radius:16px;background:var(--sf2);display:grid;place-items:center;overflow:hidden;color:var(--mute);text-align:center;padding:0}
+.prev img{width:100%;height:100%;object-fit:cover;display:block}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row .btn{flex:1}
+.chk{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.chk input{width:22px;min-height:22px;height:22px;accent-color:var(--gold)}
+textarea{min-height:96px;resize:vertical;font-size:14px}
+.spin{width:38px;height:38px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--gold);animation:sp 1s linear infinite;margin:0 auto 10px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));translate:-50% 0;z-index:60;background:var(--ink);color:#1a120a;padding:12px 18px;border-radius:999px;font-weight:600;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:calc(100% - 32px);text-align:center}
+.toast.bad{background:var(--red);color:#fff}
+</style>
+</head>
+<body>
+<!-- ilk kurulum -->
+<main class="auth" id="setup" hidden>
+  <form class="card" id="setupF">
+    <div class="brand">MAHİR</div>
+    <h1>Yönetim paneli kurulumu</h1>
+    <p>Size verilen kurulum kodunu girin ve panel için bir şifre belirleyin. Bu işlem bir kez yapılır.</p>
+    <label>Kurulum kodu<input id="sCode" autocomplete="off" required></label>
+    <label>Yeni şifre (en az 8 karakter)<input id="sPw" type="password" autocomplete="new-password" minlength="8" required></label>
+    <label>Şifre tekrar<input id="sPw2" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" id="sErr"></p>
+    <button class="btn pri" type="submit">Kurulumu tamamla</button>
+  </form>
+</main>
+<!-- giriş -->
+<main class="auth" id="login" hidden>
+  <form class="card" id="loginF">
+    <div class="brand">MAHİR</div>
+    <h1>Menü yönetimi</h1>
+    <label>Şifre<input id="lPw" type="password" autocomplete="current-password" required></label>
+    <p class="err" id="lErr"></p>
+    <button class="btn pri" type="submit">Giriş yap</button>
+  </form>
+</main>
+<!-- panel -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="topin"><span class="brand">MAHİR</span><a href="/" target="_blank" rel="noopener">Menüyü aç ↗</a><button class="btn ghost sm" id="out" type="button">Çıkış</button></div>
+      <div class="save"><span id="st">Tüm değişiklikler kayıtlı</span><button class="btn pri" id="saveB" type="button" disabled>Kaydet</button></div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Ürün ara" autocomplete="off">
+      <button class="btn" id="genAll" type="button">Fotoğrafı olmayanları üret</button>
+    </div>
+    <p class="note">Fiyatı değiştirip <b>Kaydet</b>'e basın; menü birkaç saniye içinde güncellenir. Yıldızlı ürünler menünün başındaki "Öne çıkanlar"da görünür. Fotoğraf değişiklikleri kendiliğinden kaydedilir.</p>
+    <div id="list"></div>
+    <div style="height:60px"></div>
+  </main>
+</div>
+<!-- fotoğraf penceresi -->
+<div class="dlg" id="dlg" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="dT">
+    <h3 id="dT"></h3>
+    <div class="prev" id="dPrev"></div>
+    <div id="dGen" class="row" style="display:grid;gap:10px">
+      <label style="font-size:14px;color:var(--mute)">Fotoğrafın açıklaması (İngilizce yazılınca daha doğru çıkar)<textarea id="dPrompt"></textarea></label>
+      <label class="chk"><input type="checkbox" id="dRef"> Menüdeki fotoğrafların tarzını örnek al</label>
+    </div>
+    <div class="row" id="dBtns"></div>
+    <p class="err" id="dErr"></p>
+  </div>
+</div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const CDN='{{CDN}}';
+let TK=localStorage.getItem('mt')||'';
+let D=null,dirty=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const toast=(m,bad)=>{const t=document.createElement('div');t.className='toast'+(bad?' bad':'');t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),bad?4200:2400)};
+async function api(path,opt={}){
+  const r=await fetch(path,{...opt,headers:{...(opt.headers||{}),...(TK?{authorization:'Bearer '+TK}:{})}});
+  let j={};try{j=await r.json()}catch(e){}
+  if(r.status===401&&TK){TK='';localStorage.removeItem('mt');show('login');throw new Error(j.error||'Oturum süresi doldu')}
+  if(!r.ok)throw new Error(j.error||('Hata '+r.status));
+  return j}
+const show=w=>{for(const id of ['setup','login','app'])$(id).hidden=id!==w};
+
+/* ---- ürün açıklamaları (yapay zekâ için) ---- */
+const P={
+'Simit':'Several fresh Turkish simit: round braided bread rings with a deep golden-brown crust densely covered in toasted sesame seeds, stacked on a dark wooden board',
+'Pastane simidi':'Turkish bakery-style soft simit: thick, soft, glossy golden bread rings with sesame seeds on a plate',
+'Çikolatalı simit':'Turkish chocolate simit: soft glossy braided bread ring with a dark chocolate filling swirl, one piece torn open showing the chocolate inside',
+'Sade açma':'Turkish açma: soft fluffy glossy golden ring-shaped buttery bread rolls on a wooden board',
+'İçli açma çeşitleri':'Turkish açma bread rings, some torn open showing fillings of black olive paste, white cheese and chocolate',
+'Karaköy poğaça':'Turkish poğaça: soft round savory pastry buns with glossy egg-washed golden tops on a baking tray',
+'Dereotlu poğaça':'Turkish dill and cheese poğaça: soft round golden buns, one broken open showing white cheese and green dill filling',
+'Poğaça çeşitleri (büyük)':'Large Turkish poğaça buns of different kinds, glossy golden tops, some with sesame and nigella seeds',
+'Sandal poğaça':'Turkish sandal poğaça: elongated oval boat-shaped soft savory pastry with a glossy golden crust, filled with white cheese',
+'Boyoz (sade)':'Izmir boyoz: small round flaky pastries with thin spiral layers, golden brown, served with a halved hard-boiled egg',
+'Boyoz (çikolatalı / peynirli)':'Izmir boyoz: round flaky spiral-layered pastries, one cut open with chocolate filling and one with white cheese filling',
+'Ay çöreği':'Turkish ay çöreği: glossy crescent-shaped sweet pastry filled with walnuts, cinnamon and raisins, one sliced showing the swirled filling',
+'Erzurum ketesi':'Erzurum kete: round flaky Turkish butter pastry with visible spiral layers and a golden brown top',
+'Mayalı tahinli':'Turkish tahinli çörek: round coiled sweet bread with a dark tahini and sugar swirl, glossy and soft',
+'Pizza çeşitleri':'Small oval Turkish bakery pizzas on soft dough topped with tomato sauce, sucuk slices, green peppers, olives and melted kashar cheese',
+'Pastij':'Small round Turkish bakery pastij: golden flaky puff pastry filled with melted kashar cheese',
+'Alman pastası':'Turkish bakery Alman pastası: soft sweet pastry bun filled with vanilla custard cream and dusted with powdered sugar',
+'Yoğurtlu kek':'A moist Turkish yogurt cake slice, light golden crumb, on a white plate',
+'Sandviç':'Fresh baguette sandwich with Turkish white cheese, tomato, cucumber and lettuce, cut in half on a board',
+'Kol böreği (kıymalı / kaşarlı)':'Turkish kol böreği: long rolled flaky pastry coil, golden crust, cut pieces showing spiced minced meat and melted kashar cheese filling',
+'Kol böreği (peynirli / patatesli)':'Turkish kol böreği: long rolled flaky pastry, golden crust, cut pieces showing white cheese and potato filling',
+'Su böreği':'Turkish su böreği: square slice of soft layered boiled-dough börek with white cheese and parsley filling, golden buttery top',
+'Ispanaklı Boşnak böreği':'Bosnian spiral börek with spinach and cheese filling, golden flaky crust, one slice cut',
+'Talaş böreği':'Turkish talaş böreği: square flaky puff pastry parcels with golden layered crust, one cut open showing spiced minced meat filling',
+'Sigara böreği':'Turkish sigara böreği: crispy golden fried thin cigar-shaped pastry rolls filled with white cheese and parsley, on a plate',
+'Adet pasta':'An individual single-portion cream cake pastry with chocolate glaze and a fresh strawberry on top, on a small plate',
+'Snickers':'A slice of Snickers-style cake: layers of chocolate sponge, peanut caramel and chocolate ganache, topped with chopped peanuts and caramel drizzle',
+'Malaga':'A slice of Turkish Malaga cake: chocolate sponge layers with white cream filling, covered with glossy chocolate glaze',
+'Mozaik kek':'Turkish mozaik pasta: slice of chocolate biscuit cake, dark chocolate with pieces of petit beurre biscuits forming a mosaic pattern',
+'Islak kek':'A slice of Turkish ıslak kek: moist dark chocolate cake soaked in glossy chocolate sauce',
+'Karamelli trileçe':'A square slice of Turkish trileçe: milk-soaked sponge cake topped with glossy caramel, caramel sauce on the plate',
+'Frambuazlı trileçe':'A square slice of Turkish trileçe (milk-soaked sponge cake) topped with a glossy raspberry jelly layer and fresh raspberries',
+'Kardelen':'A slice of white layered cream cake with fresh whipped cream and white chocolate shavings',
+'Külah pasta':'Turkish külah pasta: cone-shaped puff pastry horns filled with whipped cream and dusted with powdered sugar',
+'İzmir bombası':'Turkish İzmir bombası: round soft golden dough ball cut open, molten chocolate hazelnut filling oozing out',
+'Havuçlu tarçınlı kek':'A slice of carrot cinnamon cake with walnuts, moist crumb, sprinkled with cinnamon',
+'Ekler':'Éclairs with chocolate glaze and pink glaze, drizzled with stripes, filled with cream',
+'Çikolata topu':'Turkish chocolate balls (çikolata topu) rolled in cocoa powder and chocolate sprinkles',
+'Tartolet':'Small fruit tartlets with vanilla pastry cream, topped with glazed strawberries, kiwi and berries',
+'Cupcake':'Chocolate cupcakes with swirled chocolate frosting and colorful sprinkles',
+'Sütlaç':'Turkish sütlaç rice pudding in a glass cup with a caramelized brown top, sprinkled with ground hazelnuts',
+'Supangle':'Turkish supangle: rich dark chocolate pudding in a glass cup topped with ground pistachio',
+'Spoonfull':'Turkish spoonful cake: layered chocolate cake with chocolate crumbs and cream layers, topped with pistachio',
+'Çilekli magnolia':'Turkish magnolia pudding in a clear cup: layers of vanilla cream and crushed biscuits with sliced strawberries, topped with strawberries',
+'Frambuazlı magnolia':'Turkish magnolia pudding in a clear cup: layers of vanilla cream and crushed biscuits, topped with fresh raspberries and raspberry sauce',
+'Portakallı magnolia':'Turkish magnolia pudding in a clear cup: layers of vanilla cream and crushed biscuits, topped with orange slices and orange sauce',
+'Lotuslu magnolia':'Turkish magnolia pudding in a clear cup: layers of vanilla cream and caramelized biscuit crumbs, topped with caramel sauce and a caramelized biscuit',
+'Cevizli baklava':'Turkish walnut baklava: square golden flaky pieces glistening with syrup in a metal tray',
+'Fıstıklı baklava':'Turkish pistachio baklava: golden flaky pieces with bright green pistachio filling, glistening with syrup',
+'Soğuk baklava':'Turkish soğuk baklava: milky cold baklava pieces dusted with cocoa and topped with green pistachio',
+'Yalova sütlüsü':'Turkish milky baklava (sütlü nuriye): pale golden flaky pieces soaked in milk syrup, sprinkled with ground walnuts',
+'Kadayıf sarma':'Turkish kadayıf sarma: rolled shredded kadayıf pastry filled with green pistachios, golden and syrupy, cut pieces showing pistachio centers',
+'Ekmek kadayıfı':'Turkish ekmek kadayıfı: syrup-soaked dark golden bread dessert square topped with thick white kaymak clotted cream and crushed pistachios',
+'Tulumba':'Turkish tulumba: ridged fried dough fingers, golden and glossy with syrup, sprinkled with crushed pistachios',
+'Kuru pasta':'Assorted Turkish dry pastries and cookies (kuru pasta) arranged on trays in a bakery display',
+'Küçük boy yaş pasta':'A small round celebration cake covered in white whipped cream and fresh strawberries',
+'Orta boy yaş pasta':'A medium round celebration cake with white cream, fresh fruit on top and almond flakes on the sides',
+'Büyük boy yaş pasta':'A large round celebration cake decorated with fresh strawberries, kiwi and mandarin slices, almond flakes on the sides',
+'Çay':'Turkish black tea in a traditional tulip-shaped glass on a red-and-white saucer, deep red-amber tea, light steam',
+'Türk kahvesi':'Turkish coffee with thick foam in a small porcelain cup on a saucer, with a piece of Turkish delight and a small glass of water',
+'Menengiç kahvesi':'Menengiç coffee: creamy light-brown milky coffee with foam in a small traditional cup on a saucer',
+'Dibek kahvesi':'Turkish dibek coffee with thick foam in a small cup on a copper tray',
+'Nescafe':'A cup of instant coffee with milk and creamy foam in a white ceramic cup on a saucer',
+'Latte':'A latte with latte art in a ceramic cup on a saucer',
+'Salep':'Hot Turkish salep: creamy thick white drink in a cup, dusted with cinnamon',
+'Sıcak çikolata':'Hot chocolate in a ceramic mug, rich dark chocolate drink with light steam, no whipped cream',
+'Nane limon':'Hot mint and lemon herbal tea in a clear glass cup with fresh mint leaves and lemon slices',
+'Adaçayı':'Turkish sage tea in a tulip-shaped tea glass with fresh sage leaves beside it',
+'Kış çayları':'Hot red winter fruit tea in a clear glass cup with a cinnamon stick, orange slice and cloves',
+'Ayran':'Turkish ayran: cold frothy white yogurt drink in a glass with a thick foam top',
+'Kutu meyve suyu':'Small fruit juice cartons without any brand next to a glass of orange juice',
+'Su':'A small plastic bottle of still drinking water with condensation droplets, no label',
+'Cappy / Sun meyve suyu':'A glass of fruit juice next to a small juice can without any brand',
+'Link':'A chilled can of soft drink without any visible brand, with a glass of ice',
+'Dimes meyve suyu':'A one-liter fruit juice carton without any brand and a glass of peach juice',
+'Sade soda':'A small glass bottle of sparkling mineral water without a label, bubbles in a glass',
+'Meyveli soda':'A small glass bottle of fruit-flavored sparkling mineral water without a label and a glass with ice and a lemon slice',
+'Extra soda':'A small glass bottle of sparkling mineral water without a label, bubbles in a glass',
+'Meyveli soda Plus':'A small glass bottle of fruit-flavored sparkling mineral water without a label and a glass with ice',
+'Zafer gazoz':'Classic Turkish gazoz: clear lemon-lime soda in a vintage glass bottle without a label and a glass with ice',
+'Didi':'Iced peach tea in a glass with ice cubes next to a can without any visible brand',
+'Coca-Cola':'Cola in a glass with ice cubes next to a glass cola bottle without a visible logo',
+'Fanta':'Orange soda in a glass with ice cubes and an orange slice'
+};
+const prompt=n=>P[n]||`${n}, a Turkish pastry shop product`;
+
+/* ---- menü ---- */
+const PH=()=>new Set(D.PHOTOS||[]);
+const thumb=f=>!f?'':f.startsWith('u/')?`/img/${f}-s`:(PH().has(f)?`${CDN}img/p/${f}-s.webp`:'');
+const setDirty=v=>{dirty=v;$('saveB').disabled=!v;$('st').textContent=v?'Kaydedilmemiş değişiklik var':'Tüm değişiklikler kayıtlı';$('st').classList.toggle('dirty',v)};
+function render(){
+  const ft=new Set(D.FEATURED||[]);
+  $('list').innerHTML=D.MENU.map((c,ci)=>`<section class="cat" data-c="${ci}"><h2>${esc(c.t)}<small>${c.items.length} ürün</small></h2>${c.items.map((it,ii)=>{const t=thumb(it[3]);return `<div class="it" data-c="${ci}" data-i="${ii}" data-k="${esc(it[0].toLocaleLowerCase('tr'))}">
+    <button class="th" type="button" data-a="photo" aria-label="Fotoğraf">${t?`<img src="${t}" alt="" loading="lazy">`:'Fotoğraf<br>yok'}</button>
+    <div class="fields">
+      <div class="r1"><input data-f="0" value="${esc(it[0])}" aria-label="Ürün adı"><span class="price"><input data-f="1" type="number" inputmode="decimal" min="0" step="any" value="${it[1]}" aria-label="Fiyat"><b>₺</b></span></div>
+      <div class="r2"><input data-f="2" value="${esc(it[2]||'')}" placeholder="Birim" aria-label="Birim"><input data-f="4" value="${esc((it[4]||[]).join(', '))}" placeholder="Çeşitler (virgülle ayırın)" aria-label="Çeşitler"></div>
+      <div class="acts"><button class="btn sm star" type="button" data-a="star" aria-pressed="${ft.has(it[0])}">★ Öne çıkan</button><button class="btn sm" type="button" data-a="photo">Fotoğraf</button><span class="mv"><button class="btn sm ghost" type="button" data-a="up" aria-label="Yukarı taşı">↑</button><button class="btn sm ghost" type="button" data-a="down" aria-label="Aşağı taşı">↓</button><button class="btn sm danger" type="button" data-a="del">Sil</button></span></div>
+    </div></div>`}).join('')}<button class="btn add" type="button" data-a="add" data-c="${ci}">+ Bu bölüme ürün ekle</button></section>`).join('');
+  filter();
+  $('genAll').textContent=`Fotoğrafı olmayanları üret (${missing().length})`;
+}
+const missing=()=>{const r=[];D.MENU.forEach((c,ci)=>c.items.forEach((it,ii)=>{if(!thumb(it[3]))r.push([ci,ii])}));return r};
+function filter(){const v=$('q').value.trim().toLocaleLowerCase('tr');for(const el of document.querySelectorAll('.it'))el.hidden=!!v&&!el.dataset.k.includes(v);for(const s of document.querySelectorAll('section.cat'))s.querySelector('.add').hidden=!!v}
+$('q').addEventListener('input',filter);
+
+$('list').addEventListener('input',e=>{const inp=e.target.closest('[data-f]');if(!inp)return;const row=inp.closest('.it');const it=D.MENU[row.dataset.c].items[row.dataset.i];const f=+inp.dataset.f;
+  if(f===0){const old=it[0];it[0]=inp.value;D.FEATURED=(D.FEATURED||[]).map(n=>n===old?inp.value:n);row.dataset.k=inp.value.toLocaleLowerCase('tr')}
+  else if(f===1)it[1]=inp.value===''?NaN:Number(inp.value.replace(',','.'));
+  else if(f===2)it[2]=inp.value;
+  else if(f===4){const t=inp.value.split(',').map(s=>s.trim()).filter(Boolean);if(t.length)it[4]=t;else it.length=Math.min(it.length,4)}
+  setDirty(true)});
+$('list').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+  if(a==='add'){const c=D.MENU[b.dataset.c];c.items.push(['Yeni ürün',0,'Adet','']);setDirty(true);render();const rows=document.querySelectorAll(`.it[data-c="${b.dataset.c}"]`);const last=rows[rows.length-1];last.scrollIntoView({block:'center'});const i=last.querySelector('[data-f="0"]');i.focus();i.select();return}
+  const row=b.closest('.it');const ci=+row.dataset.c,ii=+row.dataset.i,c=D.MENU[ci],it=c.items[ii];
+  if(a==='star'){const s=new Set(D.FEATURED||[]);s.has(it[0])?s.delete(it[0]):s.add(it[0]);D.FEATURED=[...s];b.setAttribute('aria-pressed',String(s.has(it[0])));setDirty(true)}
+  if(a==='up'&&ii>0){[c.items[ii-1],c.items[ii]]=[c.items[ii],c.items[ii-1]];setDirty(true);render()}
+  if(a==='down'&&ii<c.items.length-1){[c.items[ii+1],c.items[ii]]=[c.items[ii],c.items[ii+1]];setDirty(true);render()}
+  if(a==='del'&&confirm(`"${it[0]}" menüden silinsin mi?`)){c.items.splice(ii,1);D.FEATURED=(D.FEATURED||[]).filter(n=>n!==it[0]);setDirty(true);render()}
+  if(a==='photo')openPhoto([[ci,ii]],false)});
+
+async function save(){
+  for(const c of D.MENU)for(const it of c.items){if(!it[0].trim()){toast('Adı boş bir ürün var',1);return false}if(!(it[1]>=0)){toast(`"${it[0]}" için fiyatı yazın`,1);return false}}
+  $('saveB').disabled=true;$('saveB').textContent='Kaydediliyor…';
+  try{await api('/api/menu',{method:'PUT',headers:{'content-type':'application/json'},body:JSON.stringify(D)});setDirty(false);toast('Kaydedildi');return true}
+  catch(e){toast(e.message,1);$('saveB').disabled=false;return false}
+  finally{$('saveB').textContent='Kaydet'}}
+$('saveB').addEventListener('click',save);
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+
+/* ---- fotoğraf: küçült, yükle ---- */
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>no(new Error('Fotoğraf açılamadı'));i.src=src});
+const squareBlob=(img,size)=>new Promise(ok=>{const c=document.createElement('canvas');c.width=c.height=size;const s=Math.min(img.naturalWidth,img.naturalHeight);const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,(img.naturalWidth-s)/2,(img.naturalHeight-s)/2,s,s,0,0,size,size);c.toBlob(ok,'image/jpeg',.84)});
+async function storeImage(img){
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+  const [b1,b2]=await Promise.all([squareBlob(img,720),squareBlob(img,480)]);
+  await api('/api/upload?id='+id,{method:'POST',headers:{'content-type':'image/jpeg'},body:b1});
+  await api('/api/upload?id='+id+'-s',{method:'POST',headers:{'content-type':'image/jpeg'},body:b2});
+  return 'u/'+id}
+async function setPhoto(ci,ii,key){
+  D.MENU[ci].items[ii][3]=key;
+  const wasDirty=dirty;setDirty(true);render();
+  if(!wasDirty)await save();else toast('Fotoğraf eklendi. Kaydet\'e basmayı unutmayın.')}
+
+/* ---- fotoğraf penceresi (tek ürün veya sırayla hepsi) ---- */
+let Q=[],qi=0,batch=false,cur=null,busy=false;
+function openPhoto(list,isBatch){Q=list;qi=0;batch=isBatch;if(!Q.length){toast('Fotoğrafı olmayan ürün kalmadı');return}$('dlg').hidden=false;document.body.style.overflow='hidden';step()}
+function closeDlg(){$('dlg').hidden=true;document.body.style.overflow='';cur=null}
+function step(){
+  if(qi>=Q.length){closeDlg();toast(batch?'Hepsi tamam':'Tamam');return}
+  const [ci,ii]=Q[qi],it=D.MENU[ci].items[ii];cur=null;$('dErr').textContent='';
+  $('dT').innerHTML=`${esc(it[0])}<small>${esc(D.MENU[ci].t)}${batch?` · ${qi+1} / ${Q.length}`:''}</small>`;
+  const t=thumb(it[3]);$('dPrev').innerHTML=t?`<img src="${t.replace(/-s(\.webp)?$/,'$1')}" alt="">`:'Henüz fotoğraf yok';
+  $('dPrompt').value=prompt(it[0]);
+  btns(false)}
+function btns(have){
+  const it=D.MENU[Q[qi][0]].items[Q[qi][1]];
+  $('dBtns').innerHTML=have
+    ?`<button class="btn pri" data-d="use">Bunu kullan</button><button class="btn" data-d="gen">Yeniden üret</button>${batch?'<button class="btn ghost" data-d="skip">Geç</button>':''}<button class="btn ghost" data-d="close">Kapat</button>`
+    :`<button class="btn pri" data-d="gen">Yapay zekâ ile üret</button><button class="btn" data-d="up">Telefondan yükle</button>${thumb(it[3])&&!batch?'<button class="btn danger" data-d="rm">Fotoğrafı kaldır</button>':''}${batch?'<button class="btn ghost" data-d="skip">Geç</button>':''}<button class="btn ghost" data-d="close">Kapat</button>`}
+$('dBtns').addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b||busy)return;const d=b.dataset.d;const [ci,ii]=Q[qi]||[];
+  if(d==='close')return closeDlg();
+  if(d==='skip'){qi++;return step()}
+  if(d==='up')return $('file').click();
+  if(d==='rm'){if(confirm('Bu ürünün fotoğrafı kaldırılsın mı?')){await setPhoto(ci,ii,'');closeDlg()}return}
+  if(d==='gen'){busy=true;$('dErr').textContent='';$('dPrev').innerHTML='<div><div class="spin"></div>Fotoğraf hazırlanıyor… (10-20 sn)</div>';$('dBtns').querySelectorAll('button').forEach(x=>x.disabled=true);
+    try{const r=await api('/api/generate',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:$('dPrompt').value.trim(),ref:$('dRef').checked})});
+      cur='data:image/jpeg;base64,'+r.image;$('dPrev').innerHTML=`<img src="${cur}" alt="">`;btns(true)}
+    catch(err){$('dErr').textContent=err.message;$('dPrev').innerHTML='Fotoğraf üretilemedi';btns(false)}
+    finally{busy=false}return}
+  if(d==='use'&&cur){busy=true;b.textContent='Kaydediliyor…';$('dBtns').querySelectorAll('button').forEach(x=>x.disabled=true);
+    try{const key=await storeImage(await loadImg(cur));await setPhoto(ci,ii,key);qi++;step()}
+    catch(err){$('dErr').textContent=err.message;btns(true)}
+    finally{busy=false}}});
+$('file').addEventListener('change',async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;const [ci,ii]=Q[qi];busy=true;$('dPrev').innerHTML='<div><div class="spin"></div>Yükleniyor…</div>';
+  try{const url=URL.createObjectURL(f);const img=await loadImg(url);const key=await storeImage(img);URL.revokeObjectURL(url);await setPhoto(ci,ii,key);qi++;step()}
+  catch(err){$('dErr').textContent=err.message;step()}finally{busy=false}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg')&&!busy)closeDlg()});
+$('genAll').addEventListener('click',()=>openPhoto(missing(),true));
+
+/* ---- giriş ---- */
+async function boot(){
+  if(TK){try{D=await api('/api/menu');show('app');setDirty(false);render();return}catch(e){}}
+  try{const s=await api('/api/state');show(s.setup?'login':'setup')}catch(e){show('login');$('lErr').textContent=e.message}}
+$('setupF').addEventListener('submit',async e=>{e.preventDefault();$('sErr').textContent='';
+  if($('sPw').value!==$('sPw2').value){$('sErr').textContent='Şifreler aynı değil';return}
+  try{const r=await api('/api/setup',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({code:$('sCode').value,password:$('sPw').value})});TK=r.token;localStorage.setItem('mt',TK);boot()}
+  catch(err){$('sErr').textContent=err.message}});
+$('loginF').addEventListener('submit',async e=>{e.preventDefault();$('lErr').textContent='';
+  try{const r=await api('/api/login',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({password:$('lPw').value})});TK=r.token;localStorage.setItem('mt',TK);$('lPw').value='';boot()}
+  catch(err){$('lErr').textContent=err.message}});
+$('out').addEventListener('click',()=>{if(dirty&&!confirm('Kaydedilmemiş değişiklikler silinecek. Çıkılsın mı?'))return;dirty=false;TK='';localStorage.removeItem('mt');show('login')});
+boot();
+}
+</script>
+</body>
+</html>
